@@ -1,0 +1,21 @@
+{
+  "name": "Mamo Finance — صرفتي",
+  "short_name": "Mamo Finance",
+  "description": "وضوح مالي يبدأ من كل ليرة — إدارة المصروفات والدخل والميزانيات والأهداف المالية.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6FAF9",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "/mamo-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/mamo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

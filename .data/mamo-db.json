@@ -1,0 +1,353 @@
+{
+  "nextIds": {
+    "user": 2,
+    "category": 20,
+    "paymentMethod": 7,
+    "transaction": 5,
+    "budget": 2,
+    "goal": 2,
+    "recurring": 2,
+    "settings": 2
+  },
+  "users": [
+    {
+      "id": 1,
+      "openId": "local-mamo-user",
+      "name": "محمود",
+      "email": "mhmoud.sy.sh@gmail.com",
+      "loginMethod": "local",
+      "role": "user",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:20:04.807Z",
+      "lastSignedIn": "2026-11-26T13:20:04.807Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Food & Restaurants",
+      "type": "EXPENSE",
+      "color": "#0f766e",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "Transportation",
+      "type": "EXPENSE",
+      "color": "#2563eb",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "name": "Shopping",
+      "type": "EXPENSE",
+      "color": "#7c3aed",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "name": "Bills & Utilities",
+      "type": "EXPENSE",
+      "color": "#f59e0b",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "name": "Health",
+      "type": "EXPENSE",
+      "color": "#e11d48",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "name": "Education",
+      "type": "EXPENSE",
+      "color": "#0891b2",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 7,
+      "userId": 1,
+      "name": "Entertainment",
+      "type": "EXPENSE",
+      "color": "#db2777",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 8,
+      "userId": 1,
+      "name": "Subscriptions",
+      "type": "EXPENSE",
+      "color": "#4f46e5",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 9,
+      "userId": 1,
+      "name": "Home",
+      "type": "EXPENSE",
+      "color": "#059669",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 10,
+      "userId": 1,
+      "name": "Travel",
+      "type": "EXPENSE",
+      "color": "#0284c7",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 11,
+      "userId": 1,
+      "name": "Personal Care",
+      "type": "EXPENSE",
+      "color": "#9333ea",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 12,
+      "userId": 1,
+      "name": "Gifts",
+      "type": "EXPENSE",
+      "color": "#ea580c",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 13,
+      "userId": 1,
+      "name": "Other",
+      "type": "EXPENSE",
+      "color": "#64748b",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 14,
+      "userId": 1,
+      "name": "Salary",
+      "type": "INCOME",
+      "color": "#16a34a",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 15,
+      "userId": 1,
+      "name": "Freelance",
+      "type": "INCOME",
+      "color": "#0d9488",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 16,
+      "userId": 1,
+      "name": "Business",
+      "type": "INCOME",
+      "color": "#2563eb",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 17,
+      "userId": 1,
+      "name": "Gift",
+      "type": "INCOME",
+      "color": "#f59e0b",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 18,
+      "userId": 1,
+      "name": "Investment",
+      "type": "INCOME",
+      "color": "#7c3aed",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 19,
+      "userId": 1,
+      "name": "Other",
+      "type": "INCOME",
+      "color": "#64748b",
+      "icon": null,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Cash",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "Bank Account",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "name": "Debit Card",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "name": "Credit Card",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "name": "Digital Wallet",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "name": "Other",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "userId": 1,
+      "categoryId": 14,
+      "paymentMethodId": 1,
+      "amount": "850.00",
+      "currency": "USD",
+      "type": "INCOME",
+      "occurredAt": "2026-11-02T00:00:00.000Z",
+      "note": "الراتب الشهري",
+      "tags": "دخل,راتب",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "categoryId": 4,
+      "paymentMethodId": 1,
+      "amount": "6500.00",
+      "currency": "SYP",
+      "type": "EXPENSE",
+      "occurredAt": "2026-11-24T13:06:57.311Z",
+      "note": "فاتورة الإنترنت والكهرباء",
+      "tags": "فواتير",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "categoryId": 1,
+      "paymentMethodId": 1,
+      "amount": "4200.00",
+      "currency": "SYP",
+      "type": "EXPENSE",
+      "occurredAt": "2026-11-25T13:06:57.311Z",
+      "note": "مشتريات المنزل والقهوة",
+      "tags": "طعام",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:06:57.311Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "categoryId": 2,
+      "paymentMethodId": 1,
+      "amount": "1800.00",
+      "currency": "SYP",
+      "type": "EXPENSE",
+      "occurredAt": "2026-11-26T13:06:57.311Z",
+      "note": "مواصلات وتنقلات",
+      "tags": "مواصلات",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:06:57.311Z"
+    }
+  ],
+  "budgets": [
+    {
+      "id": 1,
+      "userId": 1,
+      "categoryId": 1,
+      "name": "ميزانية الطعام والمطاعم",
+      "amount": "25000.00",
+      "currency": "SYP",
+      "month": "2026-11",
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    }
+  ],
+  "financialGoals": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "صندوق الطوارئ",
+      "targetAmount": "100000.00",
+      "currentAmount": "45000.00",
+      "currency": "SYP",
+      "deadline": "2027-05-01T00:00:00.000Z",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:06:57.311Z"
+    }
+  ],
+  "recurringTransactions": [
+    {
+      "id": 1,
+      "userId": 1,
+      "categoryId": 4,
+      "paymentMethodId": 1,
+      "amount": "3500.00",
+      "currency": "SYP",
+      "type": "EXPENSE",
+      "frequency": "MONTHLY",
+      "nextDate": "2026-12-01T00:00:00.000Z",
+      "note": "اشتراك الإنترنت الشهري",
+      "active": true,
+      "createdAt": "2026-11-26T13:06:57.311Z"
+    }
+  ],
+  "userSettings": [
+    {
+      "id": 1,
+      "userId": 1,
+      "language": "ar",
+      "theme": "light",
+      "defaultCurrency": "SYP",
+      "usdToSypRate": "132",
+      "createdAt": "2026-11-26T13:06:57.311Z",
+      "updatedAt": "2026-11-26T13:06:57.311Z",
+      "eurToSypRate": "142",
+      "gbpToSypRate": "168",
+      "tryToSypRate": "3.8"
+    }
+  ],
+  "seededUsers": [
+    1
+  ]
+}

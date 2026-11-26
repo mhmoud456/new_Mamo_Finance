@@ -1,0 +1,6 @@
+{
+  "name": "Mamo Finance",
+  "description": "Mamo Finance (صرفتي) — تطبيق إدارة مالية شخصية لمتابعة المصروفات والدخل والميزانيات والأهداف المالية باللغتين العربية والإنجليزية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
