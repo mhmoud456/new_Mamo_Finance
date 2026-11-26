@@ -88,6 +88,8 @@ import {
 import { MamoLogo } from "@/components/finance/MamoLogo";
 import { ConfirmDialog } from "@/components/finance/ConfirmDialog";
 import { PrivacyDialog } from "@/components/finance/PrivacyDialog";
+import { PWAInstallButton } from "@/components/PWAInstallButton";
+import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { LandingView } from "@/components/finance/LandingView";
 import {
   TransactionDialog,
@@ -542,7 +544,22 @@ export default function Home() {
       });
       setShowAdd(true);
     } catch (err: any) {
-      toast.error(err?.message || "Smart parsing failed");
+      toast.error(
+        language === "ar"
+          ? "الذكاء الاصطناعي غير متوفر حالياً، تم فتح نموذج الإدخال اليدوي"
+          : "AI unavailable, opened manual transaction form"
+      );
+      setEditingId(null);
+      setForm({
+        amount: "",
+        type: "EXPENSE",
+        currency: currency,
+        categoryId: categories[0]?.id ?? "",
+        paymentMethodId: methods[0]?.id ?? "",
+        occurredAt: dateValue(),
+        note: trimmed,
+      });
+      setShowAdd(true);
     } finally {
       setSmartParsing(false);
     }
@@ -794,6 +811,7 @@ export default function Home() {
       className="min-h-screen bg-background text-foreground"
       dir={language === "ar" ? "rtl" : "ltr"}
     >
+      <OfflineIndicator />
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-68 flex-col border-e border-border/80 bg-card p-5 lg:flex">
         <div className="flex items-center gap-3 border-b border-border/70 pb-5">
           <MamoLogo size={40} syncing={syncing || cloudLoading} />
@@ -913,6 +931,7 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <PWAInstallButton />
             <Select
               value={currency}
               onValueChange={v =>
@@ -1057,10 +1076,6 @@ export default function Home() {
                   loading={cloudLoading}
                   pieData={pieData}
                   currency={currency}
-                  quickText={quickText}
-                  setQuickText={setQuickText}
-                  onSmartAdd={() => void handleSmartAdd()}
-                  smartParsing={smartParsing}
                   transactions={computed.normalizedTransactions}
                   categoryMap={categoryMap}
                   paymentMap={paymentMap}

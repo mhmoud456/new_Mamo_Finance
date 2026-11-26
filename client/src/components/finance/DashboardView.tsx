@@ -20,7 +20,6 @@ import {
 } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { money, type Currency } from "@/lib/format";
 import { localizeAlert, type Dictionary, type Language } from "@/lib/i18n";
@@ -33,10 +32,6 @@ export function DashboardView({
   loading,
   pieData,
   currency,
-  quickText,
-  setQuickText,
-  onSmartAdd,
-  smartParsing,
   transactions,
   categoryMap,
   paymentMap,
@@ -58,10 +53,6 @@ export function DashboardView({
   loading: boolean;
   pieData: Array<{ name: string; value: number; fill: string }>;
   currency: Currency;
-  quickText: string;
-  setQuickText: (val: string) => void;
-  onSmartAdd: () => void;
-  smartParsing: boolean;
   transactions: any[];
   categoryMap: Map<string, { name: string; color?: string | null }>;
   paymentMap: Map<string, string>;
@@ -155,40 +146,11 @@ export function DashboardView({
         </div>
       ) : null}
 
-      <div className="flex flex-col justify-between gap-4 rounded-xl border border-border/80 bg-card p-5 lg:flex-row lg:items-center">
-        <div>
-          <p className="text-xs font-medium text-muted-foreground">{t.monthSummary}</p>
-          <h2 className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
-            {data ? money(data.balance, currency, lang) : "—"}
-          </h2>
-        </div>
-
-        <form
-          className="flex w-full max-w-xl gap-2"
-          onSubmit={e => {
-            e.preventDefault();
-            onSmartAdd();
-          }}
-        >
-          <Input
-            value={quickText}
-            onChange={e => setQuickText(e.target.value)}
-            placeholder={t.quickPlaceholder}
-            className="h-11 rounded-xl"
-          />
-          <Button
-            type="submit"
-            disabled={smartParsing}
-            className="h-11 shrink-0 gap-2 rounded-xl whitespace-nowrap"
-          >
-            {smartParsing ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Sparkles className="h-4 w-4" />
-            )}
-            <span>{t.smartAdd}</span>
-          </Button>
-        </form>
+      <div className="rounded-xl border border-border/80 bg-card p-6">
+        <p className="text-xs font-medium text-muted-foreground">{t.monthSummary}</p>
+        <h2 className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
+          {data ? money(data.balance, currency, lang) : "—"}
+        </h2>
       </div>
 
       {loading ? (

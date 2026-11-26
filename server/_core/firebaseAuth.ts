@@ -3,18 +3,30 @@ import path from "node:path";
 import type { Request } from "express";
 import { getApp, getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
+import bundledConfig from "../../firebase-applet-config.json" with { type: "json" };
 
 function readProjectId(): string | null {
+  const fromEnv = process.env.FIREBASE_PROJECT_ID?.trim();
+  if (fromEnv) return fromEnv;
+
   try {
     const configPath = path.resolve(process.cwd(), "firebase-applet-config.json");
-    if (!fs.existsSync(configPath)) return null;
-    const raw = JSON.parse(fs.readFileSync(configPath, "utf-8"));
-    const projectId = typeof raw?.projectId === "string" ? raw.projectId.trim() : "";
-    if (!projectId || projectId === "remixed-project-id") return null;
-    return projectId;
+    if (fs.existsSync(configPath)) {
+      const raw = JSON.parse(fs.readFileSync(configPath, "utf-8"));
+      const projectId =
+        typeof raw?.projectId === "string" ? raw.projectId.trim() : "";
+      if (projectId && projectId !== "remixed-project-id") return projectId;
+    }
   } catch {
-    return null;
+    // fall through to bundled config
   }
+
+  const bundledId =
+    typeof bundledConfig?.projectId === "string"
+      ? bundledConfig.projectId.trim()
+      : "";
+  if (bundledId && bundledId !== "remixed-project-id") return bundledId;
+  return null;
 }
 
 function getFirebaseAdminAuth() {
