@@ -3,6 +3,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocFromCache,
   onSnapshot,
   query,
   serverTimestamp,
@@ -151,6 +152,12 @@ function sanitizePositive(value: number): number {
 export async function ensureUserInitialized(user: AuthUser) {
   const userRef = doc(db, "users", user.uid);
   try {
+    try {
+      const cachedSnap = await getDocFromCache(userRef);
+      if (cachedSnap.exists()) return;
+    } catch {
+      // Cache miss on first boot or cleared storage — fall back to server check
+    }
     const snap = await getDoc(userRef);
     if (snap.exists()) return;
 

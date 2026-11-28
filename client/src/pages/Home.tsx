@@ -217,58 +217,52 @@ export default function Home() {
     }
 
     let cancelled = false;
-    let unsubscribe: (() => void) | null = null;
     setCloudLoading(true);
 
-    (async () => {
-      try {
-        await ensureUserInitialized(user);
-        if (cancelled) return;
-
-        unsubscribe = subscribeUserFinance(user.uid, {
-          onProfile: (p: UserProfileDoc | null) => {
-            if (p && !profileLoaded) {
-              setLanguage((p.language as Language) || "ar");
-              setTheme((p.theme as "light" | "dark") || "light");
-              setCurrency((p.defaultCurrency as Currency) || "SYP");
-              setRates({
-                usdToSypRate: Number(p.usdToSypRate ?? DEFAULT_RATES.usdToSypRate),
-                eurToSypRate: Number(p.eurToSypRate ?? DEFAULT_RATES.eurToSypRate),
-                gbpToSypRate: Number(p.gbpToSypRate ?? DEFAULT_RATES.gbpToSypRate),
-                tryToSypRate: Number(p.tryToSypRate ?? DEFAULT_RATES.tryToSypRate),
-              });
-              setProfileLoaded(true);
-            }
-            setCloudLoading(false);
-          },
-          onCategories: setCategories,
-          onMethods: setMethods,
-          onTransactions: setRawTransactions,
-          onBudgets: setBudgets,
-          onGoals: setGoals,
-          onRecurring: setRecurring,
-          onError: err => {
-            console.error(err);
-            setCloudLoading(false);
-            toast.error(
-              language === "ar"
-                ? "تعذر مزامنة البيانات السحابية"
-                : "Could not sync cloud data"
-            );
-          },
-        });
-      } catch (err: any) {
-        console.error(err);
-        if (!cancelled) {
-          setCloudLoading(false);
-          toast.error(
-            language === "ar"
-              ? "تعذر تهيئة الحساب السحابي"
-              : "Could not initialize cloud ledger"
-          );
+    const unsubscribe = subscribeUserFinance(user.uid, {
+      onProfile: (p: UserProfileDoc | null) => {
+        if (p && !profileLoaded) {
+          setLanguage((p.language as Language) || "ar");
+          setTheme((p.theme as "light" | "dark") || "light");
+          setCurrency((p.defaultCurrency as Currency) || "SYP");
+          setRates({
+            usdToSypRate: Number(p.usdToSypRate ?? DEFAULT_RATES.usdToSypRate),
+            eurToSypRate: Number(p.eurToSypRate ?? DEFAULT_RATES.eurToSypRate),
+            gbpToSypRate: Number(p.gbpToSypRate ?? DEFAULT_RATES.gbpToSypRate),
+            tryToSypRate: Number(p.tryToSypRate ?? DEFAULT_RATES.tryToSypRate),
+          });
+          setProfileLoaded(true);
         }
+        setCloudLoading(false);
+      },
+      onCategories: setCategories,
+      onMethods: setMethods,
+      onTransactions: setRawTransactions,
+      onBudgets: setBudgets,
+      onGoals: setGoals,
+      onRecurring: setRecurring,
+      onError: err => {
+        console.error(err);
+        setCloudLoading(false);
+        toast.error(
+          language === "ar"
+            ? "تعذر مزامنة البيانات السحابية"
+            : "Could not sync cloud data"
+        );
+      },
+    });
+
+    void ensureUserInitialized(user).catch(err => {
+      console.error(err);
+      if (!cancelled) {
+        setCloudLoading(false);
+        toast.error(
+          language === "ar"
+            ? "تعذر تهيئة الحساب السحابي"
+            : "Could not initialize cloud ledger"
+        );
       }
-    })();
+    });
 
     return () => {
       cancelled = true;

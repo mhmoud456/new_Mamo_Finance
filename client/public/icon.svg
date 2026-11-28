@@ -1,0 +1,28 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B4F4A" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="mamoLeft" x1="120" y1="130" x2="256" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+    <linearGradient id="mamoRight" x1="256" y1="130" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <g transform="translate(56, 56) scale(6.25)">
+    <path
+      d="M12 50V14C12 12.3431 13.3431 11 15 11H19.5C20.45 11 21.34 11.45 21.9 12.21L32 26L42.1 12.21C42.66 11.45 43.55 11 44.5 11H49C50.6569 11 52 12.3431 52 14V50C52 51.6569 50.6569 53 49 53H44C42.3431 53 41 51.6569 41 50V29.5L34.4 38.4C33.2 40.02 30.8 40.02 29.6 38.4L23 29.5V50C23 51.6569 21.6569 53 20 53H15C13.3431 53 12 51.6569 12 50Z"
+      fill="url(#mamoLeft)"
+    />
+    <path
+      d="M32 26L42.1 12.21C42.66 11.45 43.55 11 44.5 11H49C50.6569 11 52 12.3431 52 14V50C52 51.6569 50.6569 53 49 53H44C42.3431 53 41 51.6569 41 50V29.5L34.4 38.4C33.8 39.21 32.9 39.61 32 39.61V26Z"
+      fill="url(#mamoRight)"
+    />
+    <circle cx="32" cy="48.5" r="4.5" fill="#F59E0B" />
+  </g>
+</svg>
